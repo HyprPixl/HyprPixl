@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sapooto Flip</title>
-<meta name="claude:search" content="Sapooto Flip is a 3D flick game. Hold to charge a finger, release to smack the lip of a whipped butter cup, and flip it onto a growing tower of cups that starts to sway. Similar to bottle flip games.">
+<meta name="claude:search" content="Sapooto Flip is a 3D flick game. Hold to charge a finger, release to smack the lip of a whipped butter cup, and land it upright so it stays, then stack more cups as high as possible. Similar to bottle flip games.">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#cbb89c;font-family:system-ui,sans-serif;color:#3b2a1c}
   canvas{display:block;touch-action:none;cursor:pointer}
@@ -20,13 +20,15 @@
   #fill{height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#3f9bd1,#1f4e8c);background-size:min(70vw,340px) 100%}
   #meter{position:relative}
   #last{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#3b2a1c}
+  #reset{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;font:700 13px system-ui,sans-serif;color:#3b2a1c;background:#fff9;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
   #hint{font-weight:700;font-size:15px}
 </style>
 </head>
 <body>
-<div class="hud" id="top"><div id="streak">0</div><div id="sub">cups stacked · best <span id="best">0</span></div></div>
+<div class="hud" id="top"><div id="streak">0</div><div id="sub">cups high · best <span id="best">0</span></div></div>
 <div class="hud" id="msg"></div>
-<div class="hud" id="bottom"><div id="meter"><div id="fill"></div><i id="last" title="your last flick" hidden></i></div><div id="hint">Hold to charge, drag to aim, release to flick</div></div>
+<button id="reset">New table</button>
+<div class="hud" id="bottom"><div id="meter"><div id="fill"></div><i id="last" title="your last flick" hidden></i></div><div id="hint">Hold to charge · drag around to aim, in or out to change the arc</div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="game.js"></script>
 </body>
